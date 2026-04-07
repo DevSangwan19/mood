@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ✨</title>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 107, 129, 0.2);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.6rem;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            min-height: 80px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s, background-color 0.2s, opacity 0.3s;
+        }
+
+        .yes-btn {
+            background-color: #ff6b81;
+            color: white;
+        }
+
+        .no-btn {
+            background-color: #f1f1f1;
+            color: #555;
+        }
+
+        .bass-btn {
+            background-color: #d63384;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .busy-btn {
+            background-color: #f48fb1;
+            color: white;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .cute-gif {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="audio/Rabata.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="container fade-in" id="mainContainer">
+        <div id="page1">
+            <img src="images/dudu-dudu-cute.gif" alt="Cute Bear" class="cute-gif">
+            <h1 id="text1">Ab mood thik hai?</h1>
+            <div class="btn-container">
+                <button class="yes-btn" onclick="goToPage2()">Han</button>
+                <button class="no-btn" id="p1No" onclick="handleP1No()">Naa</button>
+            </div>
+        </div>
+
+        <div id="page2" style="display: none;">
+            <img src="images/Worried.gif" alt="Worried" class="cute-gif">
+            <h1 id="text2">Abhi bhi sochlo, Warna muje call karni padegi</h1>
+            <div class="btn-container">
+                <button class="yes-btn" onclick="goToPage3()">Han</button>
+                <button class="no-btn" id="p2No" onclick="handleP2No()">Nahi</button>
+            </div>
+        </div>
+
+        <div id="page3" style="display: none;">
+            <img src="images/Praying.gif" alt="Praying" class="cute-gif">
+            <h1 id="text3">Too chalo muje msg ya call karo</h1>
+            <div class="btn-container" style="min-height: 60px; position: relative;">
+                <button class="yes-btn" onclick="finish()">Karti Hun</button>
+                <button class="no-btn" id="runawayBtn" onmouseover="moveButton()" onclick="moveButton()">Nahi
+                    Karun</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function playMusic() {
+            const audio = document.getElementById('bgMusic');
+            audio.volume = 0.5; // Set volume to 50% so it's not too loud
+            audio.play().catch(error => {
+                console.log("Autoplay blocked by browser until interaction.");
+            });
+        }
+        let p1NoCount = 0;
+        let p2NoCount = 0;
+
+        function updateGif(pageId, gifUrl) {
+            const page = document.getElementById(pageId);
+            const gifImg = page.querySelector('.cute-gif');
+            if (gifImg) {
+                gifImg.src = gifUrl;
+            }
+        }
+
+        function handleP1No() {
+            playMusic();
+            p1NoCount++;
+            const p1Text = document.getElementById('text1');
+            const p1NoBtn = document.getElementById('p1No');
+
+            if (p1NoCount === 1) {
+                p1Text.innerText = "Yaar mujse baat karlo, Ese akele me nahi rehte";
+                updateGif('page1', "images/talk to me.gif");
+            } else if (p1NoCount === 2) {
+                p1Text.innerText = "Ese nahi karte";
+                updateGif('page1', "images/no.gif");
+            } else {
+                p1NoBtn.style.opacity = '0';
+                setTimeout(() => {
+                    p1NoBtn.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        function goToPage2() {
+            playMusic();
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+        }
+
+        function handleP2No() {
+            p2NoCount++;
+            const p2Text = document.getElementById('text2');
+            const p2NoBtn = document.getElementById('p2No');
+
+            if (p2NoCount === 1) {
+                p2Text.innerText = "pakka?";
+                updateGif('page2', "images/Pakka.gif");
+            } else {
+                p2Text.innerText = "Ese nhi karte yaar";
+                p2NoBtn.style.display = 'none';
+                updateGif('page2', "images/nahi.gif");
+            }
+        }
+
+        function goToPage3() {
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'block';
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('runawayBtn');
+            const container = document.getElementById('mainContainer');
+
+            const maxWidth = container.clientWidth - btn.offsetWidth - 20;
+            const maxHeight = container.clientHeight - btn.offsetHeight - 20;
+
+            const x = Math.random() * maxWidth;
+            const y = Math.random() * maxHeight;
+
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function finish() {
+            const container = document.getElementById('mainContainer');
+            container.innerHTML = `
+                <div class="fade-in">
+                    <img src="images/good.gif" alt="Happy" class="cute-gif">
+                    <h1 style="margin-top: 20px;">Achi Bachi Ho Gyi Ho 💖<br>Chalo Ab Haso🤗</h1>
+                    <button class="bass-btn" onclick="finalCall()">Bass Khatam ?</button>
+                </div>
+            `;
+        }
+
+        function finalCall() {
+            const container = document.getElementById('mainContainer');
+            container.innerHTML = `
+                <div class="fade-in">
+                    <img src="images/wait.gif" alt="Call Me" class="cute-gif">
+                    <h1 style="margin-top: 20px;">Bass Nahi Call Karo,<br>Mai Utha Lunga📞✨</h1>
+                    <button class="busy-btn" onclick="busyResponse()">Busy Hua Too ?</button>
+                </div>
+            `;
+        }
+
+        function busyResponse() {
+            const container = document.getElementById('mainContainer');
+            container.innerHTML = `
+                <div class="fade-in">
+                    <img src="images/who.gif" alt="Reassurance" class="cute-gif">
+                    <h1 style="margin-top: 20px;">Mai Fir Bhi<br>Utha Lunga 🌸💖✨<br>Tum Call To Karo😁</h1>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+
+</html>
